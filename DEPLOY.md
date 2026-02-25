@@ -12,7 +12,7 @@ git add .
 git commit -m "Preparar projeto para deploy"
 
 # Criar repositório no GitHub e fazer push
-git remote add origin https://github.com/SEU_USUARIO/website-downloader.git
+git remote add origin https://github.com/arthurmgraf/Website-Downloader.git
 git branch -M main
 git push -u origin main
 ```
@@ -44,7 +44,7 @@ git push -u origin main
 #### 3. Configurar Domínio Customizado
 
 1. No dashboard do Render, vá em **Settings** → **Custom Domain**
-2. Adicione: `sd.asimov.academy`
+2. Adicione: `seu-dominio.com`
 3. Render vai mostrar um registro CNAME:
    ```
    Type: CNAME

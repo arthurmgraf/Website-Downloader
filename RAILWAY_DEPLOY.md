@@ -24,7 +24,7 @@
 
 1. No dashboard, clique em **"New Project"**
 2. Selecione **"Deploy from GitHub repo"**
-3. Procure e selecione: **`asimov-academy/Website-Downloader`**
+3. Procure e selecione: **`arthurmgraf/Website-Downloader`**
 4. Railway vai detectar automaticamente o Dockerfile
 
 ---
@@ -68,28 +68,28 @@ Você deve ver:
 
 ---
 
-### 6️⃣ Configurar Domínio Customizado (sd.asimov.academy)
+### 6️⃣ Configurar Domínio Customizado (opcional)
 
 #### A) No Railway:
 
 1. Em **"Settings"** → **"Networking"**
 2. Clique em **"Custom Domain"**
-3. Digite: `sd.asimov.academy`
+3. Digite: `seu-dominio.com`
 4. Railway vai mostrar um registro CNAME:
    ```
    Type: CNAME
-   Name: sd
+   Name: seu-subdominio (ou @ para domínio raiz)
    Value: website-downloader-production.up.railway.app
    ```
 
 #### B) No seu provedor de DNS:
 
 1. Acesse o painel do seu provedor (GoDaddy, Namecheap, Cloudflare, etc.)
-2. Vá em **DNS Settings** para o domínio `asimov.academy`
+2. Vá em **DNS Settings** para o seu domínio
 3. Adicione/Edite o registro CNAME:
    ```
    Type: CNAME
-   Name: sd
+   Name: seu-subdominio (ou @)
    Value: website-downloader-production.up.railway.app
    TTL: 3600 (ou Auto)
    ```
@@ -98,7 +98,7 @@ Você deve ver:
 #### C) Aguarde propagação DNS (5-30 minutos)
 
 - Teste em: [dnschecker.org](https://dnschecker.org)
-- Digite: `sd.asimov.academy`
+- Digite: `seu-dominio.com`
 
 ---
 
@@ -151,7 +151,7 @@ Railway cobra por uso:
 1. ✅ Aguarde deploy completar (3-5 min)
 2. ✅ Teste com a URL gerada pelo Railway
 3. ✅ Configure domínio customizado
-4. ✅ Teste novamente com `sd.asimov.academy`
+4. ✅ Teste novamente com seu domínio customizado
 
 ---
 
@@ -167,7 +167,7 @@ Railway cobra por uso:
 
 ### Domínio customizado não funciona?
 - Aguarde propagação DNS (pode levar até 48h, geralmente 5-30min)
-- Verifique CNAME no DNS com: `dig sd.asimov.academy`
+- Verifique CNAME no DNS com: `dig seu-dominio.com`
 
 ### Erro de memória ainda?
 - Railway tem 8GB RAM, deve funcionar
