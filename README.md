@@ -1,75 +1,70 @@
-# 🌐 Website Downloader
+# Website Downloader
 
-Uma ferramenta web para baixar réplicas completas de sites, incluindo conteúdo renderizado por JavaScript.
+Ferramenta web para baixar réplicas completas de sites e usá-las como **templates de referência para desenvolvimento frontend com IA**.
 
-## ✨ Funcionalidades
+## Para que serve?
 
-- 📥 Download completo de sites (HTML, CSS, JS, imagens, fontes)
-- 🎭 Renderização de JavaScript usando Playwright/Chromium
-- 🖼️ Captura de imagens lazy-loaded
-- 📦 Exportação em arquivo ZIP
-- 🔄 Interface em tempo real com logs de progresso
-- 🧹 Limpeza automática de arquivos temporários
-- 🛡️ Correção automática de problemas de scroll para visualização offline
-- ⚡ Suporte para sites modernos (Next.js, Gatsby, Nuxt, etc.)
+Quando você está desenvolvendo interfaces com IA (v0, Cursor, Lovable, bolt.new, etc.), uma das formas mais eficientes de trabalho é fornecer um site real como referência visual. O problema é que passar uma URL nem sempre funciona — a IA pode não ter acesso, o site pode exigir login, ou você quer trabalhar offline.
 
-## 🚀 Deploy em Produção
+Este projeto resolve isso: você cola a URL de qualquer site, e ele baixa uma réplica completa com HTML, CSS, imagens e fontes prontos para você entregar como contexto para a IA.
 
-Veja o arquivo [DEPLOY.md](DEPLOY.md) para instruções completas de deploy no Render, Railway, ou outros serviços.
+**Fluxo de uso:**
+1. Encontrou um site com o layout, componente ou estilo que quer replicar
+2. Baixe com esta ferramenta
+3. Entregue o ZIP como referência para a IA gerar o seu frontend
 
+## Funcionalidades
 
-## 🛠️ Desenvolvimento Local
+- Download completo de sites (HTML, CSS, JS, imagens, fontes)
+- Renderização de JavaScript com Playwright/Chromium — captura o conteúdo como o browser vê
+- Captura de imagens lazy-loaded (rola a página automaticamente antes de exportar)
+- Suporte a SPAs modernas (Next.js, Gatsby, Nuxt, etc.)
+- Exportação em arquivo ZIP pronto para uso
+- Interface simples com logs de progresso em tempo real
+- Limpeza automática dos arquivos temporários após o download
+
+## Rodando localmente
 
 ### Requisitos
+
 - Python 3.11+
-- uv (gerenciador de pacotes Python)
+- [uv](https://github.com/astral-sh/uv) (gerenciador de pacotes)
 
 ### Instalação
 
 ```bash
-# Instalar dependências
 uv sync
-
-# Instalar Playwright browsers
 uv run playwright install chromium
-
-# Rodar aplicação
 uv run python app.py
 ```
 
-Acesse: `http://localhost:5001`
+Acesse `http://localhost:5001`, cole a URL do site que quer baixar e clique em **Baixar Réplica**.
 
-## 📁 Estrutura do Projeto
+## Deploy em produção
+
+Veja [DEPLOY.md](DEPLOY.md) para instruções no Render e [RAILWAY_DEPLOY.md](RAILWAY_DEPLOY.md) para o Railway.
+
+O Railway é a opção recomendada por ter mais RAM (8GB), o que é importante para o Playwright rodar sem problemas.
+
+## Estrutura do projeto
 
 ```
-.
-├── app.py              # Aplicação Flask (API + SSE)
-├── downloader.py       # Lógica de download e processamento
+├── app.py           # API Flask com SSE para logs em tempo real
+├── downloader.py    # Lógica de captura e processamento do site
 ├── templates/
-│   └── index.html      # Interface do usuário
-├── downloads/          # Arquivos temporários (auto-limpa)
-└── requirements.txt    # Dependências Python
+│   └── index.html   # Interface do usuário
+├── Dockerfile       # Configuração para deploy em container
+└── requirements.txt # Dependências Python
 ```
 
-## 🔧 Como Funciona
+## Como funciona por dentro
 
-1. **Captura**: Usa Playwright para renderizar a página e capturar recursos de rede
-2. **Processamento**: BeautifulSoup processa HTML e reescreve URLs para assets locais
-3. **Otimização**: Remove scripts de framework que não funcionam offline
-4. **Correção**: Injeta CSS para corrigir problemas de scroll e visibilidade
-5. **Empacotamento**: Cria um arquivo ZIP com tudo
+1. **Captura** — Playwright abre o site como um browser real e intercepta todos os recursos de rede
+2. **Scroll** — Rola a página para forçar carregamento de imagens lazy-loaded
+3. **Processamento** — BeautifulSoup reescreve as URLs dos assets para caminhos locais
+4. **Limpeza** — Remove scripts de hydration e bibliotecas de scroll que quebrariam a visualização offline
+5. **Empacotamento** — Gera um ZIP com tudo organizado
 
-## 📝 Notas Técnicas
+## Licença
 
-- **Smooth Scroll Libraries**: Detecta e remove Lenis, Locomotive Scroll, etc.
-- **SPAs**: Remove scripts de hydration de Next.js, Gatsby, Nuxt
-- **Iframes**: Extrai conteúdo de iframes (comum em site builders como Aura)
-- **Lazy Loading**: Rola a página para carregar imagens lazy-loaded
-
-## 📄 Licença
-
-Uso pessoal e educacional.
-
-## 🤝 Contribuições
-
-Sugestões e melhorias são bem-vindas!
+MIT
