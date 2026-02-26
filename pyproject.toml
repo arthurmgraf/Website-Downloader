@@ -1,12 +1,32 @@
 [project]
-name = "10-website-downloader"
-version = "0.1.0"
-description = "Add your description here"
+name = "website-downloader"
+version = "1.0.0"
+description = "Download complete website replicas as ZIP files for AI-powered frontend development"
 readme = "README.md"
-requires-python = ">=3.12"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Arthur Graf", email = "arthurmgraf@users.noreply.github.com"},
+]
+keywords = ["web-scraping", "playwright", "website-downloader", "frontend", "ai-templates"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Flask",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = [
     "beautifulsoup4>=4.14.3",
     "flask>=3.1.2",
     "playwright>=1.57.0",
     "requests>=2.32.5",
 ]
+
+[project.urls]
+Homepage = "https://github.com/arthurmgraf/Website-Downloader"
+Repository = "https://github.com/arthurmgraf/Website-Downloader"
+Issues = "https://github.com/arthurmgraf/Website-Downloader/issues"

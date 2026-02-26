@@ -1,131 +1,61 @@
-# 🚀 Deploy no Render
+# Deploy
 
-## Opção Recomendada: Render.com
+## Railway (Recommended)
 
-### Passo a Passo Completo:
+Best option for Playwright apps: 8GB RAM, $5/month.
 
-#### 1. Preparar Repositório GitHub
-```bash
-# Se ainda não inicializou o git
-git init
-git add .
-git commit -m "Preparar projeto para deploy"
+### Setup
 
-# Criar repositório no GitHub e fazer push
-git remote add origin https://github.com/arthurmgraf/Website-Downloader.git
-git branch -M main
-git push -u origin main
-```
+1. Login at [railway.app](https://railway.app) with GitHub
+2. **New Project** > **Deploy from GitHub repo** > select `Website-Downloader`
+3. Railway detects the Dockerfile automatically
+4. Wait for build (~3-5 min)
+5. **Settings** > **Networking** > **Generate Domain**
 
-#### 2. Configurar no Render
+### Custom Domain (optional)
 
-1. **Criar conta**: Acesse [render.com](https://render.com) e faça login com GitHub
-
-2. **Novo Web Service**:
-   - Clique em "New +" → "Web Service"
-   - Conecte seu repositório GitHub
-   - Selecione o repositório `website-downloader`
-
-3. **Configurações**:
-   - O Render detectará automaticamente o `Dockerfile`
-   - Se não detectar, configure manualmente:
-     ```
-     Name: website-downloader (ou qualquer nome)
-     Environment: Docker
-     ```
-   - Não precisa configurar Build/Start Command (o Dockerfile já tem isso)
-
-4. **Plano**: 
-   - Selecione o plano **Starter** ($7/mês)
-   - Plano gratuito NÃO funciona (precisa de mais RAM para Playwright)
-
-5. **Deploy**: Clique em "Create Web Service"
-
-#### 3. Configurar Domínio Customizado
-
-1. No dashboard do Render, vá em **Settings** → **Custom Domain**
-2. Adicione: `seu-dominio.com`
-3. Render vai mostrar um registro CNAME:
-   ```
-   Type: CNAME
-   Name: sd
-   Value: website-downloader.onrender.com (ou similar)
-   ```
-
-4. **Configure no seu provedor de domínio** (ex: GoDaddy, Namecheap, Cloudflare):
-   - Adicione o registro CNAME mostrado pelo Render
-   - Aguarde propagação DNS (5-30 minutos)
-
-5. Render vai provisionar SSL automaticamente (gratuito)
-
-#### 4. Deploy Automático
-
-✅ **PRONTO!** Agora toda vez que você fizer push na branch `main`:
-
-```bash
-git add .
-git commit -m "Atualização do site"
-git push
-```
-
-O Render automaticamente:
-1. Detecta o push
-2. Rebuilda a aplicação
-3. Faz deploy automático
-4. Atualiza o site em produção
-
-### Monitoramento
-
-- **Logs**: Dashboard do Render → Logs
-- **Status**: Dashboard mostra se está rodando
-- **Builds**: Veja histórico de deploys
+1. **Settings** > **Networking** > **Custom Domain**
+2. Add CNAME record at your DNS provider pointing to the Railway URL
+3. Wait for DNS propagation (5-30 min)
 
 ---
 
-## 🔄 Outras Opções
+## Render
 
-### Opção 2: Railway.app
-**Prós**: Ainda mais fácil, UI moderna
-**Contras**: ~$10-15/mês (mais caro)
-**Setup**: Similar ao Render, conecta GitHub e deploy automático
+Simpler UI, $7/month (Starter plan).
 
-### Opção 3: Fly.io
-**Prós**: Bom desempenho, infraestrutura moderna
-**Contras**: Requer configuração de Dockerfile
-**Preço**: ~$5-10/mês
+### Setup
 
-### Opção 4: DigitalOcean App Platform
-**Prós**: Infraestrutura robusta
-**Contras**: Interface menos intuitiva
-**Preço**: $5-12/mês
+1. Login at [render.com](https://render.com) with GitHub
+2. **New +** > **Web Service** > connect your repo
+3. Environment: **Docker**
+4. Plan: **Starter** ($7/month) - free tier doesn't have enough RAM
+5. Click **Create Web Service**
 
----
+### Custom Domain (optional)
 
-## 🛠️ Troubleshooting
-
-### Erro: "Out of memory"
-- Aumente o plano no Render (precisa de pelo menos 512MB RAM)
-
-### Erro: "Playwright/Chromium não encontrado"
-- Verifique se o build command inclui: `playwright install --with-deps chromium`
-
-### Deploy não acontece automaticamente
-- Vá em Settings → GitHub e verifique se "Auto-Deploy" está ativado na branch `main`
-
-### Domínio não funciona
-- Verifique se adicionou o CNAME correto no seu DNS
-- Aguarde propagação DNS (pode demorar até 48h, geralmente 5-30min)
-- Use [dnschecker.org](https://dnschecker.org) para verificar
+1. **Settings** > **Custom Domain**
+2. Add the CNAME record shown by Render at your DNS provider
+3. SSL is provisioned automatically
 
 ---
 
-## 💰 Custos Estimados
+## Other Options
 
-| Serviço | Plano | Custo/mês |
-|---------|-------|-----------|
-| Render | Starter | $7 |
-| Railway | Hobby | $10-15 |
-| Fly.io | Pay-as-you-go | $5-10 |
-| DigitalOcean | Basic | $5-12 |
+| Platform | Cost/month | RAM | Notes |
+|----------|-----------|-----|-------|
+| **Railway** | ~$5 | 8GB | Recommended |
+| **Render** | $7 | 512MB | Simpler UI |
+| **Fly.io** | ~$5-10 | Configurable | Requires flyctl CLI |
+| **DigitalOcean** | ~$5-12 | 512MB+ | App Platform |
 
-**Recomendação**: Comece com Render ($7/mês) pela praticidade.
+---
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| Out of memory | Use Railway (8GB) or upgrade Render plan |
+| Chromium not found | Ensure Dockerfile has `playwright install --with-deps chromium` |
+| Auto-deploy not working | Check GitHub integration in platform settings |
+| Custom domain not resolving | Verify CNAME record, wait up to 48h for propagation |

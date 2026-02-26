@@ -1,36 +1,37 @@
 # Website Downloader
 
-Ferramenta web para baixar réplicas completas de sites e usá-las como **templates de referência para desenvolvimento frontend com IA**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-000000.svg)](https://flask.palletsprojects.com/)
+[![Playwright](https://img.shields.io/badge/Playwright-Chromium-2EAD33.svg)](https://playwright.dev/python/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](Dockerfile)
 
-## Para que serve?
+Download complete website replicas as ZIP files — use them as visual references for AI-powered frontend development (v0, Cursor, Lovable, bolt.new, etc.).
 
-Quando você está desenvolvendo interfaces com IA (v0, Cursor, Lovable, bolt.new, etc.), uma das formas mais eficientes de trabalho é fornecer um site real como referência visual. O problema é que passar uma URL nem sempre funciona — a IA pode não ter acesso, o site pode exigir login, ou você quer trabalhar offline.
+## Why?
 
-Este projeto resolve isso: você cola a URL de qualquer site, e ele baixa uma réplica completa com HTML, CSS, imagens e fontes prontos para você entregar como contexto para a IA.
+When building UIs with AI tools, providing a real website as visual reference is one of the most effective workflows. But AI often can't access the URL directly, the site may require login, or you need offline access.
 
-**Fluxo de uso:**
-1. Encontrou um site com o layout, componente ou estilo que quer replicar
-2. Baixe com esta ferramenta
-3. Entregue o ZIP como referência para a IA gerar o seu frontend
+This tool solves that: paste any URL and get a complete replica with HTML, CSS, images, and fonts ready to use as context for AI.
 
-## Funcionalidades
+**Workflow:**
+1. Find a site with the layout or style you want
+2. Download the replica with this tool
+3. Give the ZIP to your AI as a reference
 
-- Download completo de sites (HTML, CSS, JS, imagens, fontes)
-- Renderização de JavaScript com Playwright/Chromium — captura o conteúdo como o browser vê
-- Captura de imagens lazy-loaded (rola a página automaticamente antes de exportar)
-- Suporte a SPAs modernas (Next.js, Gatsby, Nuxt, etc.)
-- Exportação em arquivo ZIP pronto para uso
-- Interface simples com logs de progresso em tempo real
-- Limpeza automática dos arquivos temporários após o download
+## Features
 
-## Rodando localmente
+- Complete downloads (HTML, CSS, JS, images, fonts)
+- JavaScript rendering via Playwright/Chromium
+- Lazy-loaded image capture (auto-scrolls the page)
+- SPA support (Next.js, Gatsby, Nuxt)
+- ZIP export ready for use
+- Real-time progress logs via SSE
+- Auto-cleanup of temporary files
 
-### Requisitos
+## Quick Start
 
-- Python 3.11+
-- [uv](https://github.com/astral-sh/uv) (gerenciador de pacotes)
-
-### Instalação
+### Local
 
 ```bash
 uv sync
@@ -38,33 +39,51 @@ uv run playwright install chromium
 uv run python app.py
 ```
 
-Acesse `http://localhost:5001`, cole a URL do site que quer baixar e clique em **Baixar Réplica**.
+Open `http://localhost:5001`, paste the URL, and click **Download**.
 
-## Deploy em produção
+### Docker
 
-Veja [DEPLOY.md](DEPLOY.md) para instruções no Render e [RAILWAY_DEPLOY.md](RAILWAY_DEPLOY.md) para o Railway.
+```bash
+docker build -t website-downloader .
+docker run -p 8080:8080 website-downloader
+```
 
-O Railway é a opção recomendada por ter mais RAM (8GB), o que é importante para o Playwright rodar sem problemas.
+Open `http://localhost:8080`.
 
-## Estrutura do projeto
+## How It Works
+
+1. **Capture** — Playwright opens the site and intercepts all network resources
+2. **Scroll** — Auto-scrolls to trigger lazy-loaded images
+3. **Process** — BeautifulSoup rewrites asset URLs to local paths
+4. **Clean** — Removes hydration scripts and scroll libraries that break offline viewing
+5. **Package** — Generates a ZIP with everything organized
+
+## Project Structure
 
 ```
-├── app.py           # API Flask com SSE para logs em tempo real
-├── downloader.py    # Lógica de captura e processamento do site
+├── app.py             # Flask API with SSE for real-time logs
+├── downloader.py      # Core capture and processing logic
 ├── templates/
-│   └── index.html   # Interface do usuário
-├── Dockerfile       # Configuração para deploy em container
-└── requirements.txt # Dependências Python
+│   └── index.html     # Web UI
+├── Dockerfile         # Container config
+├── requirements.txt   # Python dependencies (pinned)
+└── pyproject.toml     # Project metadata
 ```
 
-## Como funciona por dentro
+## Deploy
 
-1. **Captura** — Playwright abre o site como um browser real e intercepta todos os recursos de rede
-2. **Scroll** — Rola a página para forçar carregamento de imagens lazy-loaded
-3. **Processamento** — BeautifulSoup reescreve as URLs dos assets para caminhos locais
-4. **Limpeza** — Remove scripts de hydration e bibliotecas de scroll que quebrariam a visualização offline
-5. **Empacotamento** — Gera um ZIP com tudo organizado
+See [DEPLOY.md](DEPLOY.md) for Railway, Render, and other platforms.
 
-## Licença
+## Tech Stack
 
-MIT
+| Component | Technology |
+|-----------|-----------|
+| Backend | Flask 3.x + Gunicorn |
+| Browser | Playwright (Chromium, headless) |
+| HTML parsing | BeautifulSoup 4 |
+| Real-time | Server-Sent Events (SSE) |
+| Container | Docker (python:3.11-slim) |
+
+## License
+
+[MIT](LICENSE)
