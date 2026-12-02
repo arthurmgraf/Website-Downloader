@@ -6,7 +6,7 @@
 [![Playwright](https://img.shields.io/badge/Playwright-Chromium-2EAD33.svg)](https://playwright.dev/python/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](Dockerfile)
 
-Download complete website replicas as ZIP files — use them as visual references for AI-powered frontend development (v0, Cursor, Lovable, bolt.new, etc.).
+Download complete website replicas as ZIP files and use them as visual references for AI-powered frontend development (v0, Cursor, Lovable, bolt.new, etc.).
 
 ## Why?
 
@@ -52,11 +52,11 @@ Open `http://localhost:8080`.
 
 ## How It Works
 
-1. **Capture** — Playwright opens the site and intercepts all network resources
-2. **Scroll** — Auto-scrolls to trigger lazy-loaded images
-3. **Process** — BeautifulSoup rewrites asset URLs to local paths
-4. **Clean** — Removes hydration scripts and scroll libraries that break offline viewing
-5. **Package** — Generates a ZIP with everything organized
+1. **Capture**: Playwright opens the site and intercepts all network resources
+2. **Scroll**: Auto-scrolls to trigger lazy-loaded images
+3. **Process**: BeautifulSoup rewrites asset URLs to local paths
+4. **Clean**: Removes hydration scripts and scroll libraries that break offline viewing
+5. **Package**: Generates a ZIP with everything organized
 
 ## Project Structure
 
